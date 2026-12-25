@@ -57,7 +57,7 @@ Use the angularjs-upgrade skill to plan the move from AngularJS 1.5.8 to 1.6.10.
 
 ## AngularJS is end-of-life
 
-Support [ended in January 2022](https://docs.angularjs.org/misc/version-support-status). Version 1.8.3 has published security advisories with no upstream fix. The skills help you reduce exposure, but they do not make an unsupported framework supported. See [security.md](skills/angularjs-developer/references/security.md).
+Support [ended in January 2022](https://docs.angularjs.org/misc/version-support-status). Version 1.8.3 has published security advisories with no upstream fix. The skills help you reduce exposure, but they do not make an unsupported framework supported. See [security.md](skills/angularjs-developer/references/security.md) and [vulnerability-mitigations.md](skills/angularjs-developer/references/vulnerability-mitigations.md).
 
 ## Development
 

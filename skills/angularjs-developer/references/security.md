@@ -142,7 +142,7 @@ Without inline styles, link `angular-csp.css` yourself, or `ng-cloak` and `ng-hi
 
 ## Known advisories at 1.8.3
 
-Collected from OSV on 2026-12-25; no upstream fix exists for any of them. Refresh with `npm audit` (npm installs only) or <https://osv.dev> (also for Bower and vendored copies). Commercial extended support exists: see the [support status page](https://docs.angularjs.org/misc/version-support-status). **The mitigations are engineering judgment from reading the code, not official fixes**; they reduce exposure and a scanner will still report the version.
+Collected from OSV on 2026-12-25; no upstream fix exists for any of them. Refresh with `npm audit` (npm installs only) or <https://osv.dev> (also for Bower and vendored copies). Commercial extended support exists: see the [support status page](https://docs.angularjs.org/misc/version-support-status). **The mitigations are engineering judgment from reading the code, not official fixes**; they reduce exposure and a scanner will still report the version. For more options per advisory (app-wide guards, a source patch, outer layers), read [vulnerability-mitigations.md](vulnerability-mitigations.md); below 1.8.0, also [the extra advisories](vulnerability-mitigations-old-versions.md).
 
 | CVE, severity | Feature | Exposed when | Mitigation (judgment) |
 | --- | --- | --- | --- |
@@ -151,9 +151,9 @@ Collected from OSV on 2026-12-25; no upstream fix exists for any of them. Refres
 | CVE-2023-26118, medium | `input type="url"` regex | long untrusted text reaches a URL input | use `type="text"` with a validator that checks length before any regex, in the same function |
 | CVE-2023-26117, medium | `$resource` | long untrusted text in the URL template (parameter values are encoded before the regex runs) | pass user data only as parameters; `stripTrailingSlashes: false` skips the trailing-slash regex |
 | CVE-2023-26116, medium | `angular.copy` | copying a `RegExp` built from untrusted text | do not build or copy such objects |
-| CVE-2022-25844, medium (1.7+) | locale number patterns | locale data from untrusted input | ship only fixed locale files |
-| CVE-2022-25869, medium | `textarea` interpolation in Internet Explorer page cache | IE is used | drop IE; we know of no reliable template-level fix |
-| CVE-2025-2336, medium (`angular-sanitize`) | SVG `<image>` URLs pass image restrictions | SVG `<image>` in sanitized content (from the code: when SVG is enabled) | keep SVG disabled |
+| CVE-2022-25844, medium (1.7+) | locale number patterns | locale data from untrusted input | ship only fixed locale files; pass a non-empty currency symbol |
+| CVE-2022-25869, medium | `textarea` interpolation in Internet Explorer page cache | IE is used | drop IE; a guard that is untested in IE is in the mitigations file |
+| CVE-2025-2336, medium (`angular-sanitize`) | SVG `<image>` URLs pass image restrictions | SVG `<image>` in sanitized content (from the code: when SVG is enabled) | keep SVG disabled (before 1.5.0 it is always enabled) |
 | CVE-2025-0716, low | SVG `<image>` `href` / `xlink:href` | untrusted SVG image URLs | validate the URL in code; keep sanitizer SVG off |
 | CVE-2024-8372, low | `srcset` image source restrictions | untrusted `srcset` | validate every candidate URL yourself |
 | CVE-2024-8373, low | `<source srcset>` restrictions | untrusted `srcset` on `source` | same |
@@ -162,6 +162,7 @@ Collected from OSV on 2026-12-25; no upstream fix exists for any of them. Refres
 
 ## See also
 
+- [Vulnerability mitigations](vulnerability-mitigations.md)
 - [HTTP](http.md)
 - [Expressions and interpolation](expressions-and-interpolation.md)
 - [Error reference](error-reference.md)

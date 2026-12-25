@@ -60,7 +60,7 @@ Run the project's own tests, lint and build. If none cover the change, say so an
 6. **`$http` resolves with a response object**; the data is `response.data`. `.success()` and `.error()` were removed in 1.6. Use `.then()` and `.catch()`.
 7. **Keep `angular` and every `angular-*` package on the same exact version.**
 8. **Never pass user-controlled data to `$sce.trustAsHtml`** or the other `trustAs*` methods to silence an error. Bind HTML with `ng-bind-html` and load `ngSanitize`. Never build templates or expressions from user input.
-9. **AngularJS is end-of-life** (support ended January 2022) and 1.8.3 has published advisories with no upstream fix. Do not claim that upgrading to 1.8.3 makes an app secure. Read [security.md](references/security.md) before security-related work.
+9. **AngularJS is end-of-life** (support ended January 2022) and 1.8.3 has published advisories with no upstream fix. Do not claim that upgrading to 1.8.3 makes an app secure. Read [security.md](references/security.md) before security-related work, and [vulnerability-mitigations.md](references/vulnerability-mitigations.md) to handle a CVE or scanner report.
 
 ## Symptom to reference
 
@@ -109,6 +109,8 @@ Read only what the task needs.
 - [debugging.md](references/debugging.md): diagnosing in the browser.
 - [error-reference.md](references/error-reference.md): error codes with causes and fixes.
 - [security.md](references/security.md): SCE, sanitizing, CSP, known advisories.
+- [vulnerability-mitigations.md](references/vulnerability-mitigations.md): options per CVE at 1.8.3, hardening module, source patch.
+- [vulnerability-mitigations-old-versions.md](references/vulnerability-mitigations-old-versions.md): extra advisories and guards below 1.8.0, jQuery.
 - [performance-and-production.md](references/performance-and-production.md): digest cost, watcher count, production settings.
 - [api-index.md](references/api-index.md): where to find each service, directive and function.
 

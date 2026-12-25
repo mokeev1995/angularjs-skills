@@ -7,7 +7,7 @@
   },
   "scripts": {
     "validate": "node scripts/validate.mjs",
-    "test:examples": "node --test tests/examples.test.mjs tests/harness.test.mjs",
+    "test:examples": "node --test tests/examples.test.mjs tests/harness.test.mjs tests/patches.test.mjs",
     "test": "npm run validate && npm run test:examples"
   },
   "devDependencies": {
