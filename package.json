@@ -1,0 +1,28 @@
+{
+  "name": "angularjs-skills",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.20.0"
+  },
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "test:examples": "node --test tests/examples.test.mjs tests/harness.test.mjs",
+    "test": "npm run validate && npm run test:examples"
+  },
+  "devDependencies": {
+    "angular": "1.8.3",
+    "angular-animate": "1.8.3",
+    "angular-aria": "1.8.3",
+    "angular-cookies": "1.8.3",
+    "angular-message-format": "1.8.3",
+    "angular-messages": "1.8.3",
+    "angular-mocks": "1.8.3",
+    "angular-resource": "1.8.3",
+    "angular-route": "1.8.3",
+    "angular-sanitize": "1.8.3",
+    "angular-touch": "1.8.3",
+    "jsdom": "29.1.1",
+    "yaml": "2.9.1"
+  }
+}

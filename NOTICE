@@ -1,0 +1,14 @@
+angularjs-skills
+
+This project is an independent community project. It is not affiliated with,
+sponsored by, or endorsed by Google or the Angular team.
+
+The skills summarize and adapt material from:
+
+- AngularJS source code, https://github.com/angular/angular.js (tag v1.8.3)
+  Copyright (c) 2010-2020 Google LLC. Licensed under the MIT License.
+- AngularJS documentation, https://docs.angularjs.org
+  Licensed under CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
+  Changes: condensed, reworded, reorganized, and extended for coding agents.
+
+The repository layout is modeled on https://github.com/angular/skills (MIT).
