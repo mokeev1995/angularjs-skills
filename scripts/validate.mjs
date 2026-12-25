@@ -23,7 +23,7 @@ if (!existsSync(root) || !statSync(root).isDirectory()) {
 
 const FRONTMATTER_KEYS = new Set(['name', 'description', 'license', 'compatibility', 'metadata', 'allowed-tools']);
 const LANGUAGES = new Set(['js', 'html', 'bash', 'json', 'css', 'text', 'ts', 'diff']);
-const LONG_FILES = new Set(['error-reference.md', 'api-index.md']);
+const LONG_FILES = new Set(['error-reference.md']);
 const ANGULAR2 = ['*ngIf', '*ngFor', '[(ngModel)]', '(click)=', '@Component', '@Injectable'];
 const WRONG_MARKER = /^\s*(?:\/\/|<!--)\s*Wrong\b/;
 

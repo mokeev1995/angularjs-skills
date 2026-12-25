@@ -54,7 +54,7 @@ Adjust the directories. See [modules-and-bootstrap.md](modules-and-bootstrap.md)
 | `ui.router`, `angular-ui-router` or `@uirouter/angularjs`, `$stateProvider`, `ui-view`, `ui-sref`, `$state.go` | UI-Router |
 | `ngComponentRouter`, `ng-outlet`, `ng-link`, `$routeConfig`, `$routerRootComponent` | component router (deprecated, `@angular/router@0.2`) |
 
-UI-Router is a separate library with its own API: named and nested states instead of URL routes, `$transitions` hooks (1.x) or `$stateChange*` events (0.x; off by default in 1.x). Do not apply `$routeProvider`, `$routeChangeStart` or `$routeParams` knowledge to it. The package name does not tell the version: `angular-ui-router` was published for both 0.x and 1.x, `@uirouter/angularjs` for 1.x. Check the installed version and read its documentation (1.x) at `https://ui-router.github.io/ng1/`.
+UI-Router is a separate library with its own API: named and nested states instead of URL routes, `$transitions` hooks (1.x) or `$stateChange*` events (0.x; off by default in 1.x). Do not apply `$routeProvider`, `$routeChangeStart` or `$routeParams` knowledge to it. The package name does not tell the version: `angular-ui-router` was published for both 0.x and 1.x, `@uirouter/angularjs` for 1.x. Check the installed version and read its `.d.ts` files, README and existing uses in the project; see [Third-party libraries](api-index.md#third-party-libraries).
 
 ## Code conventions
 

@@ -153,7 +153,25 @@ $locationProvider.html5Mode(true); // also { enabled, requireBase, rewriteLinks 
 - The server must return the entry page for every app URL under the base, but not for missing assets or API calls.
 - Links under the base are handled by AngularJS. Not rewritten: links with `target`, other domains or bases, and modifier or middle clicks. Add `target="_self"` to force a full page load.
 - `rewriteLinks: 'internal-link'` rewrites only links with that attribute.
-- Browsers without the History API fall back to hashbang URLs.
+- Browsers without the History API fall back to hashbang URLs. Opening an old `#!/users/1` link in HTML5 mode rewrites it to `/app/users/1`, so existing bookmarks keep working if the prefix is the same.
+- The base must end in `/`. The URL `/app` without the slash is outside the app: redirect it to `/app/` on the server.
+- `<base>` also changes every relative URL on the page: templates, API calls, images, SVG references such as `xlink:href="#icon"`, and `href="#section"`. Use `ng-click` with `$location.hash(id)` or `$anchorScroll(id)` for in-page links.
+
+Server rule for an app under `/app/` (nginx). Any server needs the same three steps: existing file, API, otherwise the entry page.
+
+```text
+location /app/api/ { proxy_pass http://backend; }
+location /app/     { try_files $uri /app/index.html; }
+location = /app    { return 301 /app/; }
+```
+
+With `html5Mode` a missing template also gets the entry page with status 200, and the app then loads itself inside itself. Exclude `.html` templates and assets from the fallback:
+
+```text
+location ~ ^/app/.*\.(html|js|css|png|svg)$ { try_files $uri =404; }
+```
+
+To bind an input to the URL, use a getter and setter: `ng-model="vm.path" ng-model-options="{ getterSetter: true }"` with `vm.path = function (value) { return arguments.length ? $location.path(value) : $location.path(); };`.
 
 ## Cookies (`ngCookies`)
 

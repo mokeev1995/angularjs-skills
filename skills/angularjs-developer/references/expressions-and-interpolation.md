@@ -97,6 +97,19 @@ A watch on a literal such as `ng-class="{a: x}"` or `$watch('[a, b]', fn)` fires
 
 In JavaScript, `$interpolate('Hi {{name}}')({ name: 'a' })` returns the string. `$interpolate(text, true)` returns `undefined` when there is nothing to interpolate. The third argument names an `$sce` context that the values must satisfy.
 
+### Internet Explorer
+
+AngularJS 1.3 to 1.8 supports IE 9 to 11; IE 8 needs 1.2. In IE the browser changes some attributes before AngularJS reads them:
+
+| Instead of | Write |
+| --- | --- |
+| `style="{{ css }}"` | `ng-style` |
+| `<button type="{{ t }}">` | `ng-attr-type="{{ t }}"` |
+| `<progress value="{{ v }}">` | `ng-attr-value="{{ v }}"` |
+| `<textarea placeholder="{{ p }}">` | `ng-attr-placeholder="{{ p }}"` |
+
+Do not name a binding `disabled` on a component that contains inputs: IE 11 then disables the inputs and shows wrong values. Use a name such as `is-disabled`. Responses to GET may be cached by IE unless the server sends `Cache-Control: no-cache`.
+
 ## Custom symbols
 
 For pages rendered by a server template engine that also uses `{{ }}`:

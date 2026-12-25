@@ -83,7 +83,7 @@ Run the project's own tests, lint and build. If none cover the change, say so an
 
 ## References by topic
 
-Read only what the task needs.
+Read only what the task needs. The references are complete enough to work without internet access; links to `docs.angularjs.org` are optional. For anything missing, read the comments in the installed unminified `angular.js` as described in [api-index.md](references/api-index.md).
 
 - [project-triage.md](references/project-triage.md): identifying version, build, router and conventions.
 - [modules-and-bootstrap.md](references/modules-and-bootstrap.md): modules, config and run blocks, bootstrapping, load order.
@@ -112,8 +112,16 @@ Read only what the task needs.
 - [vulnerability-mitigations.md](references/vulnerability-mitigations.md): options per CVE at 1.8.3, hardening module, source patch.
 - [vulnerability-mitigations-old-versions.md](references/vulnerability-mitigations-old-versions.md): extra advisories and guards below 1.8.0, jQuery.
 - [performance-and-production.md](references/performance-and-production.md): digest cost, watcher count, production settings.
-- [api-index.md](references/api-index.md): where to find each service, directive and function.
+
+Exact signatures, options and defaults:
+
+- [api-core.md](references/api-core.md): `angular.*` functions, `angular.Module`, `$injector`, `$provide`.
+- [api-services.md](references/api-services.md): every `ng` service and provider.
+- [api-directives.md](references/api-directives.md): every `ng` directive, input types and formats, form controllers, CSS classes.
+- [api-optional-modules.md](references/api-optional-modules.md): `ngRoute`, `ngResource`, `ngCookies`, `ngSanitize`, `ngMessages`, `ngAnimate`, `ngAria`, `ngTouch`, Component Router.
+- [api-mocks.md](references/api-mocks.md): `ngMock`, and `ngMockE2E` for running without a server.
+- [api-index.md](references/api-index.md): which file describes a name, and how to find anything else in the installed source.
 
 ## Upgrading within 1.x
 
-For a version upgrade (for example 1.5 to 1.8), use the separate `angularjs-upgrade` skill. If it is not installed, tell the user, and follow the official migration guide one minor version at a time: `https://docs.angularjs.org/guide/migration`.
+For a version upgrade (for example 1.5 to 1.8), use the separate `angularjs-upgrade` skill. If it is not installed, tell the user: it contains the breaking changes of each version. Go one minor version at a time.

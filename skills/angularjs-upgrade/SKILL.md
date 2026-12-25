@@ -102,4 +102,4 @@ State: start and end versions of each package; the steps done and their commits;
 
 AngularJS is end of life: support ended in January 2022, and 1.8.3 is the last release. It has published security advisories with no upstream fix. Upgrading gets the fixes up to 1.8.3 and nothing more, so do not tell the user the app is now secure or supported. Commercial extended support and migration to another framework are separate decisions for the user.
 
-Official guide: `https://docs.angularjs.org/guide/migration`
+Everything needed is in the references of this skill. The official guide, `https://docs.angularjs.org/guide/migration`, is optional reading.

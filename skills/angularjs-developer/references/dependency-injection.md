@@ -126,6 +126,40 @@ describe('decorators', function () {
 });
 ```
 
+For a directive, change the definition object in the array. Setting `link` has no effect, because AngularJS has already stored it inside `compile`: replace `compile` and call the original.
+
+```js
+// @example di-decorator-directive
+angular.module('widgets', []).directive('userBadge', function () {
+  return { template: '<b>user</b>', link: function (scope, element) { element.addClass('linked'); } };
+});
+angular.module('widgetsApp', ['widgets'])
+  .decorator('userBadgeDirective', ['$delegate', function ($delegate) {
+    var directive = $delegate[0];
+    var originalCompile = directive.compile;
+    directive.template = '<i>user</i>';
+    directive.compile = function () {
+      var link = originalCompile.apply(this, arguments);
+      return function (scope, element) {
+        link.apply(this, arguments);
+        element.attr('title', 'decorated');
+      };
+    };
+    return $delegate;
+  }]);
+describe('directive decorator', function () {
+  beforeEach(module('widgetsApp'));
+  it('wraps compile', inject(function ($compile, $rootScope) {
+    var element = $compile('<div user-badge></div>')($rootScope);
+    expect(element.html()).toBe('<i>user</i>');
+    expect(element.hasClass('linked')).toBe(true);
+    expect(element.attr('title')).toBe('decorated');
+  }));
+});
+```
+
+If the original `compile` returns `{pre, post}`, wrap `post` instead. You can also add a binding, `directive.scope.extra = '@'`: bindings are parsed when the directive is first compiled (1.5+; earlier they were parsed at registration, so it had no effect).
+
 ## `$injector`
 
 | Method | Does |

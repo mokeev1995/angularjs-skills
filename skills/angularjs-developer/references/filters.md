@@ -99,9 +99,21 @@ Input: `Date`, milliseconds (number or digit string), or an ISO 8601 string. Any
 
 - Seconds-based epoch values need `* 1000`, or you get 1970.
 - A date-only string `'2020-03-01'` is parsed as **local** midnight, unlike `new Date('2020-03-01')`, which is UTC.
-- Tokens: `yyyy`, `MM` month, `MMM`, `dd`, `HH` 24-hour, `hh` with `a`, `mm` **minutes**, `ss`, `sss`, `EEE`, `ww`, `Z`. Put literal text in single quotes. `YYYY` and `DD` are printed literally.
+- Put literal text in single quotes; `''` is a quote character: `"h 'o''clock'"`. Unknown letters such as `YYYY` and `DD` are printed as they are.
 - Named formats: `medium`, `short`, `fullDate`, `longDate`, `mediumDate` (default), `shortDate`, `mediumTime`, `shortTime`. They come from `$locale`; see [i18n.md](i18n.md).
 - `timezone` takes offsets such as `'+0530'` or `'UTC'`. IANA names (`'Europe/Paris'`) are not supported and are silently ignored, leaving local time.
+
+| Token | Output | Token | Output |
+| --- | --- | --- | --- |
+| `yyyy`, `yy`, `y` | 2024, 24, 2024 | `HH`, `H` | hour 00-23, 0-23 |
+| `MMMM`, `MMM`, `MM`, `M` | January, Jan, 01, 1 | `hh`, `h` | hour 01-12, 1-12 |
+| `LLLL` (1.5.1+) | month name standing alone (some languages) | `mm`, `m` | minutes |
+| `dd`, `d` | day of the month 03, 3 | `ss`, `s`, `sss` | seconds; milliseconds 007 |
+| `EEEE`, `EEE` | Wednesday, Wed | `a` | AM or PM |
+| `ww`, `w` | ISO week 01, 1 | `Z` | offset such as `+0300` |
+| `G`, `GG`, `GGG`; `GGGG` | AD; Anno Domini | | |
+
+In `en-us`: `medium` is `MMM d, y h:mm:ss a`, `short` is `M/d/yy h:mm a`, `fullDate` is `EEEE, MMMM d, y`, `longDate` is `MMMM d, y`, `mediumDate` is `MMM d, y`, `shortDate` is `M/d/yy`, `mediumTime` is `h:mm:ss a`, `shortTime` is `h:mm a`.
 
 ## number, currency, json
 

@@ -20,14 +20,15 @@ The reader is a coding agent that already knows JavaScript and has a vague, ofte
 
 1. English. Direct, complete sentences. Prefer imperatives ("Annotate", "Return the promise").
 2. Start with `# Title`, then one or two sentences on when to use the file. No frontmatter in references.
-3. At most 250 lines. Exempt: `error-reference.md`, `api-index.md`. `SKILL.md`: at most 200 lines. Do not pad; 80 to 180 lines is typical.
+3. At most 250 lines. Exempt: `error-reference.md`. `SKILL.md`: at most 200 lines. Do not pad; 80 to 180 lines is typical.
 4. Order: the default way to do it, then variants, then a `## Pitfalls` section, then `## See also` with links to sibling references and the official page.
 5. Every technical claim must be true for 1.8.3 and checked against the source or docs at tag `v1.8.3`. Never rely on memory.
 6. Mark version differences inline when the behavior is not the same across 1.x: `(1.5+)`, `(removed in 1.7)`. Many projects run older versions.
 7. Never use Angular 2+ syntax or concepts (`*ngIf`, `[prop]`, `@Input`, RxJS), except to warn against them.
 8. Write in your own words. Do not paste documentation prose.
 9. Link official pages as `https://docs.angularjs.org/...`. Link siblings with relative paths. Only link to files that exist.
-10. Do not recommend rewriting to another framework. The reader is maintaining this code.
+10. The reader may have no internet access. Put everything needed for the work into the references; a link is an extra, never the only source. `api-*.md` files hold complete signatures, options and defaults; topic files hold usage and traps.
+11. Do not recommend rewriting to another framework. The reader is maintaining this code.
 
 ## Rules for examples
 

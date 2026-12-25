@@ -11,7 +11,7 @@ https://errors.angularjs.org/1.8.3/$injector/unpr?p0=fooProvider%20%3C-%20foo%20
 
 - `[ns:code]` is the stable id. Errors from `ng` core utilities use `ng:`, filters use their own name (`filter:`, `orderBy:`, `linky:`).
 - The URL holds the AngularJS version and the message arguments as `p0`, `p1`, ... (URI encoded). They fill `{0}`, `{1}`, ... in the message template.
-- Explanation page: `https://docs.angularjs.org/error/<ns>/<code>`, for example `https://docs.angularjs.org/error/$injector/unpr`.
+- This file covers every code of 1.8.3, so the URL does not have to be opened. For a code from another version, search the installed `angular.js` for it in quotes, for example `'unpr'`: the message text and the condition are next to it.
 - `angular.min.js` prints no text, only `[ns:code] http://errors.angularjs.org/1.8.3/ns/code?p0=...`. Decode the parameters (`new URL(url).searchParams.get('p0')`), then take the meaning from this file or load unminified `angular.js` and reproduce. For `$injector:modulerr`, `p1` contains the whole inner error, often another encoded URL: decode repeatedly until you reach the innermost one.
 - `angular.errorHandlingConfig({urlErrorParamsEnabled: false, objectMaxDepth: 10})` drops the URL parameters or changes how deeply objects are printed (default depth 5). If a message has no `?p0=`, check for this call.
 - Errors thrown inside a digest, `$apply`, or a link function go to `$exceptionHandler` (logged with `$log.error`), and execution continues. The visible symptom can be only a half-rendered view.
