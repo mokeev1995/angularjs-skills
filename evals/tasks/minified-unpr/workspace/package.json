@@ -1,0 +1,16 @@
+{
+  "name": "warehouse-admin",
+  "private": true,
+  "scripts": {
+    "start": "http-server -c-1 .",
+    "build": "uglifyjs app/app.js app/shared/*.js app/orders/*.js --compress --mangle -o dist/app.min.js"
+  },
+  "dependencies": {
+    "angular": "1.7.9",
+    "angular-route": "1.7.9"
+  },
+  "devDependencies": {
+    "http-server": "14.1.1",
+    "uglify-js": "3.17.4"
+  }
+}

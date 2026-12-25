@@ -1,0 +1,1 @@
+Security reports that posting `<img src=x onerror=alert(1)>` in a comment runs the script for everyone who opens the thread. We added `trustAsHtml` because otherwise the HTML was not displayed. Comments still need their formatting (bold, italics, lists, links), and video attachments must keep working.

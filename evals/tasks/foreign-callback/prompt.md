@@ -1,0 +1,1 @@
+On the currency page, pressing "Get rate" often does nothing until I click somewhere else, then the number suddenly appears. The status line at the top has the same problem. The rates client is from our vendor, so please don't edit it.

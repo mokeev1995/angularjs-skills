@@ -1,0 +1,13 @@
+<article class="comment" ng-repeat="comment in $ctrl.comments track by comment.id">
+  <h3>{{comment.author}}</h3>
+  <div class="body" ng-bind-html="comment.html"></div>
+  <iframe ng-if="comment.player" ng-src="{{comment.player}}" width="480" height="270"></iframe>
+</article>
+<form ng-submit="$ctrl.post()">
+  <textarea name="body" ng-model="$ctrl.draft.body"></textarea>
+  <label>YouTube or Vimeo embed link
+    <input name="videoUrl" ng-model="$ctrl.draft.videoUrl"
+           placeholder="https://www.youtube.com/embed/... or https://player.vimeo.com/video/...">
+  </label>
+  <button type="submit">Post</button>
+</form>

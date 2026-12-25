@@ -1,0 +1,7 @@
+{
+  "name": "fx-desk",
+  "private": true,
+  "dependencies": {
+    "angular": "1.6.10"
+  }
+}

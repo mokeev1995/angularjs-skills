@@ -1,0 +1,1 @@
+`inventoryService` and our auth interceptor have no tests, and we want to touch them next sprint. Please write a spec for them in `test/`, in the same style as the existing one. Cover the retry behaviour and the auth handling. Don't change the app code.

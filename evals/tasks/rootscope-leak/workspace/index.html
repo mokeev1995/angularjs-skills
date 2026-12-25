@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Helpdesk</title></head>
+<body ng-app="helpdesk">
+  <nav>
+    <a href="#!/tickets">Tickets</a>
+    <a href="#!/about">About</a>
+    <span class="screen" ng-controller="ScreenController as screen">{{screen.width}}</span>
+  </nav>
+  <div ng-view></div>
+  <script src="node_modules/angular/angular.js"></script>
+  <script src="node_modules/angular-route/angular-route.js"></script>
+  <script src="app/app.js"></script>
+  <script src="app/screen.controller.js"></script>
+  <script src="app/tickets.service.js"></script>
+  <script src="app/ticket-list.controller.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+If I switch between Tickets and About a few times, the tickets page starts doing everything several times: one "ticket updated" push causes a burst of identical requests, the auto refresh fires over and over, and resizing the window gets janky. A full reload fixes it until I navigate around again.

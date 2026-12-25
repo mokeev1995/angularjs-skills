@@ -1,0 +1,7 @@
+<p class="error">{{$ctrl.error}}</p>
+<p>Total: <span class="total">{{$ctrl.total}}</span></p>
+<ul>
+  <li ng-repeat="asset in $ctrl.assets track by asset.id">
+    <asset-row asset="asset" on-retire="$ctrl.retire(id)"></asset-row>
+  </li>
+</ul>

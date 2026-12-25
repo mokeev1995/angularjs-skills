@@ -1,0 +1,7 @@
+<p class="status">{{$ctrl.status}}</p>
+<form ng-submit="$ctrl.load()">
+  <input name="pair" ng-model="$ctrl.pair">
+  <button type="submit" class="get">Get rate</button>
+</form>
+<p class="rate">{{$ctrl.rate}}</p>
+<p class="error">{{$ctrl.error}}</p>

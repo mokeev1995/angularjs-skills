@@ -1,0 +1,17 @@
+<div ng-controller="AgendaController as vm">
+  <button type="button" class="reload" ng-click="vm.reload()">Reload</button>
+  <section class="day-group" ng-repeat="group in vm.groupedByDay()">
+    <h2 class="day-title">{{group.day}}</h2>
+    <ul>
+      <li class="appointment" ng-repeat="item in group.items track by item.id">
+        <span class="patient">{{item.patient}}</span>
+        <button type="button" class="postpone" ng-click="vm.postpone(item)">Next day</button>
+      </li>
+    </ul>
+  </section>
+  <form class="add" ng-submit="vm.add()">
+    <input name="patient" ng-model="vm.draft.patient">
+    <input name="day" ng-model="vm.draft.day" placeholder="YYYY-MM-DD">
+    <button type="submit">Add</button>
+  </form>
+</div>
