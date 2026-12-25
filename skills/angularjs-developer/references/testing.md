@@ -118,7 +118,7 @@ describe('userCard', function () {
 | `whenGET(url).respond(...)` | stub; any number of times, any order |
 | `expectPOST(url, data).respond(...)` | assertion; in order, once |
 | `respond(data)` or `respond(status, data, headers)` | response |
-| `flush(count)` | digests, then delivers pending responses |
+| `flush(count)` | digests, delivers pending responses (all, or `count`), then fails if any `expect` is still unmet |
 | `verifyNoOutstandingExpectation()` | every `expect` was called |
 | `verifyNoOutstandingRequest()` | nothing is left unflushed |
 
@@ -127,6 +127,28 @@ afterEach(inject(function ($httpBackend) {
   $httpBackend.verifyNoOutstandingExpectation();
   $httpBackend.verifyNoOutstandingRequest();
 }));
+```
+
+Register each `expect` just before the request it belongs to. Two expectations queued before `flush(1)` throw "Unsatisfied requests", because every `flush` ends with `verifyNoOutstandingExpectation()`:
+
+```js
+// @example testing-sequential-requests
+describe('sequential requests', function () {
+  it('expects the second request after the first flush', inject(function ($http, $httpBackend, $timeout, $verifyNoPendingTasks) {
+    var result;
+    $httpBackend.expectGET('/items').respond(503);
+    $http.get('/items').catch(function () {
+      return $timeout(function () { return $http.get('/items'); }, 500);
+    }).then(function (r) { result = r.data; });
+    $httpBackend.flush(1);
+
+    $httpBackend.expectGET('/items').respond([1]);   // only now
+    $timeout.flush(500);
+    $httpBackend.flush(1);
+    expect(result).toEqual([1]);
+    $verifyNoPendingTasks('$timeout');               // 1.7.3+
+  }));
+});
 ```
 
 - "No pending request to flush": no request was made. Check that the code ran, the URL is not cached, and no unresolved promise precedes the call.
@@ -143,7 +165,7 @@ afterEach(inject(function ($httpBackend) {
 | run intervals | `$interval.flush(ms)` |
 | assert nothing is pending | `$verifyNoPendingTasks(type)` (1.7.3+), older `$timeout.verifyNoPendingTasks()` |
 
-Flushing pending tasks does not run intervals. Task types include `$timeout`, `$http`, `$evalAsync`, `$applyAsync`. Native promises need an `async` spec or `done`.
+Flushing pending tasks does not run intervals. Task types include `$timeout`, `$http`, `$evalAsync`, `$applyAsync`. Pass a type: without one, the check also fails on leftover `$evalAsync` tasks after a normal `$httpBackend.flush()`. In a spec that uses `$http`, call `$verifyNoPendingTasks('$timeout')`. Native promises need an `async` spec or `done`.
 
 ## Exceptions and logs
 
